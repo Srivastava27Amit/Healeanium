@@ -1,0 +1,13 @@
+{
+  "Supplier": "910005",
+  "YourReference": "Create Requisition Entry",
+  "MessageToSupplier": "Order item",
+  "Email": "Y",
+  "Price": "100",
+  "ProductCode": "PPRD0070V",
+  "Project": "EHP0007",
+  "DeliveryAddress": "",
+  "JobId": "164",
+  "ScheduleId": "446",
+  "Client": "EH"
+}

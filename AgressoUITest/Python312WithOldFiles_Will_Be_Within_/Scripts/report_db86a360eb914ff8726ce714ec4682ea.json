@@ -1,0 +1,496 @@
+{
+  "id": null,
+  "name": "Healing Report 25 Sep 2025 - 12:23:49",
+  "time": "2025-09-25T12:23:49.812791",
+  "data": [
+    {
+      "declaringClass": "iframe",
+      "screenShotPath": "/screenshots/db86a360eb914ff8726ce714ec4682ea/screenshot_25-Sep-2025-12-24-53.428.png",
+      "failedLocatorValue": "iframe",
+      "failedLocatorType": "By.tagName",
+      "healedLocatorValue": "div#ext-gen4592",
+      "healedLocatorType": "By.cssSelector",
+      "score": "0.616",
+      "successHealing": true,
+      "healingResultId": 301
+    },
+    {
+      "declaringClass": "table[class*='slcBody'] tr",
+      "screenShotPath": "/screenshots/db86a360eb914ff8726ce714ec4682ea/screenshot_25-Sep-2025-12-26-10.477.png",
+      "failedLocatorValue": "table[class*='slcBody'] tr",
+      "failedLocatorType": "By.cssSelector",
+      "healedLocatorValue": "html > body > form > table > tbody > tr > td > div:nth-child(3) > table > tbody > tr > td > div:nth-child(3) > div:nth-child(2) > div > div > div > div > div > div > div > div:nth-child(1) > div > div:nth-child(2) > div:nth-child(2) > table > tbody > tr:nth-child(1) > td > table > tbody > tr:nth-child(2)",
+      "healedLocatorType": "By.cssSelector",
+      "score": "0.638",
+      "successHealing": true,
+      "healingResultId": 302
+    }
+  ],
+  "reportLinks": [
+    {
+      "id": "80e32b11609d1415d130b8e3e6c54460",
+      "name": "24 Sep 2025 - 03:29:58",
+      "extendClass": null
+    },
+    {
+      "id": "dd5f6a012f86dd216257e69a3b7369b8",
+      "name": "24 Sep 2025 - 03:28:33",
+      "extendClass": null
+    },
+    {
+      "id": "55e72ba1bfb7a11cc7a8b630c8dbd61c",
+      "name": "23 Sep 2025 - 10:46:32",
+      "extendClass": null
+    },
+    {
+      "id": "65fd15d7e3e12cadd6077526e586da3a",
+      "name": "23 Sep 2025 - 10:45:22",
+      "extendClass": null
+    },
+    {
+      "id": "4baa428d50e321cc5b69d0e7fa37193f",
+      "name": "23 Sep 2025 - 10:43:10",
+      "extendClass": null
+    },
+    {
+      "id": "86ae2635fa962c0e64ad9eb247ffd0de",
+      "name": "23 Sep 2025 - 10:39:31",
+      "extendClass": null
+    },
+    {
+      "id": "505bd29ebdb55d0334c58c881d16cba9",
+      "name": "23 Sep 2025 - 10:36:13",
+      "extendClass": null
+    },
+    {
+      "id": "aea1b33b34f01a4614d89a7e6f1f0efb",
+      "name": "23 Sep 2025 - 10:34:33",
+      "extendClass": null
+    },
+    {
+      "id": "895aa12ad82d1134afedd2cfc1ada42a",
+      "name": "23 Sep 2025 - 10:20:16",
+      "extendClass": null
+    },
+    {
+      "id": "c01d75c5df779c2fa2ceac3dd8cd2a10",
+      "name": "23 Sep 2025 - 10:18:35",
+      "extendClass": null
+    },
+    {
+      "id": "8eca01d57835352149205569f530e1f5",
+      "name": "23 Sep 2025 - 10:12:38",
+      "extendClass": null
+    },
+    {
+      "id": "9b381a2b40c9fda7895d3732c662fbb7",
+      "name": "23 Sep 2025 - 10:11:22",
+      "extendClass": null
+    },
+    {
+      "id": "db86a360eb914ff8726ce714ec4682ea",
+      "name": "25 Sep 2025 - 12:23:49",
+      "extendClass": "active"
+    },
+    {
+      "id": "4aa786eb1e3d9f9cac36915b73274144",
+      "name": "23 Sep 2025 - 08:52:39",
+      "extendClass": null
+    },
+    {
+      "id": "1834d166a8da8a7b694de89d2cc8ef20",
+      "name": "23 Sep 2025 - 08:46:11",
+      "extendClass": null
+    },
+    {
+      "id": "edd73120ef9df4f9a87804c81cdda29b",
+      "name": "23 Sep 2025 - 08:44:53",
+      "extendClass": null
+    },
+    {
+      "id": "ffc2752a5861ae22a86a8ebcb1cea0c7",
+      "name": "23 Sep 2025 - 08:43:15",
+      "extendClass": null
+    },
+    {
+      "id": "96652ab8d095a99d2fa8feb05ac76f76",
+      "name": "23 Sep 2025 - 08:42:04",
+      "extendClass": null
+    },
+    {
+      "id": "f4e88304eb7ded3b5d985e06437ed819",
+      "name": "23 Sep 2025 - 08:39:55",
+      "extendClass": null
+    },
+    {
+      "id": "0f4b27b686ba8755b5cc8b5efcc70784",
+      "name": "23 Sep 2025 - 08:38:42",
+      "extendClass": null
+    },
+    {
+      "id": "f0b3108d931043c30449423f8ec416b3",
+      "name": "23 Sep 2025 - 07:37:30",
+      "extendClass": null
+    },
+    {
+      "id": "7deb66550ce40f2b1ff75bdaa35a2531",
+      "name": "23 Sep 2025 - 07:36:14",
+      "extendClass": null
+    },
+    {
+      "id": "8379c939-7b8c-4351-905c-d544333d2299",
+      "name": "23 Sep 2025 - 05:51:13",
+      "extendClass": null
+    },
+    {
+      "id": "e25e098c-84b1-4e99-a316-90d2bf789294",
+      "name": "23 Sep 2025 - 05:51:13",
+      "extendClass": null
+    },
+    {
+      "id": "d441d9e2-d84f-4749-98e7-7157b30ffff5",
+      "name": "23 Sep 2025 - 05:51:13",
+      "extendClass": null
+    },
+    {
+      "id": "b93e73c22d2f10b6648c09e922f08f49",
+      "name": "23 Sep 2025 - 05:31:31",
+      "extendClass": null
+    },
+    {
+      "id": "00a800d7686532b36834c9108e4fd9ad",
+      "name": "23 Sep 2025 - 05:30:00",
+      "extendClass": null
+    },
+    {
+      "id": "b24c8e395a4e55b3cf0a3b95e87a8c4b",
+      "name": "23 Sep 2025 - 05:08:48",
+      "extendClass": null
+    },
+    {
+      "id": "f8edb2be24c016cd52ce44d45a42e63b",
+      "name": "23 Sep 2025 - 05:07:28",
+      "extendClass": null
+    },
+    {
+      "id": "efa42a90f93455934fcb0ca2eaf193dc",
+      "name": "23 Sep 2025 - 05:05:55",
+      "extendClass": null
+    },
+    {
+      "id": "02468dd521789d49e1802100f1b55763",
+      "name": "23 Sep 2025 - 05:04:29",
+      "extendClass": null
+    },
+    {
+      "id": "95a91cd0229d94d2e6add923cbc3b0c8",
+      "name": "23 Sep 2025 - 04:38:20",
+      "extendClass": null
+    },
+    {
+      "id": "2f0eb740f24a4926cd2d64f653dbb705",
+      "name": "23 Sep 2025 - 04:36:44",
+      "extendClass": null
+    },
+    {
+      "id": "d4bed3bd4947beccf0a9a90b9afafbd7",
+      "name": "18 Sep 2025 - 10:08:04",
+      "extendClass": null
+    },
+    {
+      "id": "656ae2361ffeb6c1457544ad801655ba",
+      "name": "18 Sep 2025 - 10:06:40",
+      "extendClass": null
+    },
+    {
+      "id": "b7273b831a584b7a97b4d7e81a2b15e6",
+      "name": "18 Sep 2025 - 09:50:10",
+      "extendClass": null
+    },
+    {
+      "id": "4e5fd8195bf844cfcf39c22b49db88e6",
+      "name": "18 Sep 2025 - 09:48:10",
+      "extendClass": null
+    },
+    {
+      "id": "a18e58789e8c4b2ed9a0b0d3085569dd",
+      "name": "18 Sep 2025 - 09:39:02",
+      "extendClass": null
+    },
+    {
+      "id": "8fa6626bd8288c0a2f585b2f3a748b95",
+      "name": "18 Sep 2025 - 09:38:47",
+      "extendClass": null
+    },
+    {
+      "id": "0c66cb736820a92f3f6afd540fcc8aee",
+      "name": "18 Sep 2025 - 09:26:50",
+      "extendClass": null
+    },
+    {
+      "id": "14791162c184648e27d5ca2558a179ee",
+      "name": "18 Sep 2025 - 09:26:36",
+      "extendClass": null
+    },
+    {
+      "id": "7950bb1ac78922527ef9a2ee1fb5e50b",
+      "name": "18 Sep 2025 - 07:58:35",
+      "extendClass": null
+    },
+    {
+      "id": "a2c74f2fc38fba65c30d706d3bcb6382",
+      "name": "18 Sep 2025 - 07:58:30",
+      "extendClass": null
+    },
+    {
+      "id": "27f23d529d05c111434da60bcbebc16b",
+      "name": "18 Sep 2025 - 07:46:31",
+      "extendClass": null
+    },
+    {
+      "id": "db04241f11e594f8d0ee9e328bd35f20",
+      "name": "18 Sep 2025 - 07:46:15",
+      "extendClass": null
+    },
+    {
+      "id": "a21ae3eb354957c8d867017bf5680bea",
+      "name": "18 Sep 2025 - 06:52:27",
+      "extendClass": null
+    },
+    {
+      "id": "4b69f393a8fcc5be477202ab52dc80c5",
+      "name": "18 Sep 2025 - 06:52:21",
+      "extendClass": null
+    },
+    {
+      "id": "c93f6a57e7d3584fd8c01f78723bf2e7",
+      "name": "18 Sep 2025 - 06:47:08",
+      "extendClass": null
+    },
+    {
+      "id": "0e539b321712a547005a27bebb7c5db4",
+      "name": "18 Sep 2025 - 06:47:01",
+      "extendClass": null
+    },
+    {
+      "id": "a4c3d4aff35cb40458fbcd9c864c623a",
+      "name": "18 Sep 2025 - 06:45:06",
+      "extendClass": null
+    },
+    {
+      "id": "b9ccea880179aed9ece46ddaac000e7f",
+      "name": "18 Sep 2025 - 06:44:56",
+      "extendClass": null
+    },
+    {
+      "id": "f9b145836a7ab1b1d6730e3a0dac7bb5",
+      "name": "18 Sep 2025 - 06:43:01",
+      "extendClass": null
+    },
+    {
+      "id": "5b79aa6e7003e067560f093b8a61731d",
+      "name": "18 Sep 2025 - 06:42:47",
+      "extendClass": null
+    },
+    {
+      "id": "761547b905a73c1690c32e4c47bd709b",
+      "name": "18 Sep 2025 - 06:31:48",
+      "extendClass": null
+    },
+    {
+      "id": "76bb23fb1b5e92b6055ba3ee22ada8b5",
+      "name": "18 Sep 2025 - 06:31:29",
+      "extendClass": null
+    },
+    {
+      "id": "58656f35bca449925ead473fc9c420a5",
+      "name": "18 Sep 2025 - 04:41:26",
+      "extendClass": null
+    },
+    {
+      "id": "d9244d88a6236f7c3285354b59fdb17a",
+      "name": "18 Sep 2025 - 04:02:27",
+      "extendClass": null
+    },
+    {
+      "id": "e0791e470da6ab71db2e75b04156c0e1",
+      "name": "18 Sep 2025 - 04:00:15",
+      "extendClass": null
+    },
+    {
+      "id": "6ff9cf71b42f641c31aa4ef77981af6c",
+      "name": "18 Sep 2025 - 03:58:12",
+      "extendClass": null
+    },
+    {
+      "id": "8fb0fc83648d37e10da123a88f8df250",
+      "name": "17 Sep 2025 - 12:52:21",
+      "extendClass": null
+    },
+    {
+      "id": "1d496fa1aedf1a611a04de0fcd4e810b",
+      "name": "17 Sep 2025 - 12:45:54",
+      "extendClass": null
+    },
+    {
+      "id": "cd21ac1d421ea7e05794295f6f7f2aab",
+      "name": "17 Sep 2025 - 12:42:20",
+      "extendClass": null
+    },
+    {
+      "id": "76596907f85c69aee828847347e2955b",
+      "name": "17 Sep 2025 - 12:08:42",
+      "extendClass": null
+    },
+    {
+      "id": "b3b1d3a44ba5155ac348a8aee67c2c4e",
+      "name": "17 Sep 2025 - 12:07:19",
+      "extendClass": null
+    },
+    {
+      "id": "ea831acf94386b7aba61024e4e4a698c",
+      "name": "17 Sep 2025 - 07:06:40",
+      "extendClass": null
+    },
+    {
+      "id": "d5648b65b4decaf09c71411d8a80f75d",
+      "name": "17 Sep 2025 - 07:04:55",
+      "extendClass": null
+    },
+    {
+      "id": "74604bc7cf55565aa104e6e826c38de8",
+      "name": "17 Sep 2025 - 06:53:01",
+      "extendClass": null
+    },
+    {
+      "id": "5f16810596e1d7cd4aab9e91502f4f90",
+      "name": "17 Sep 2025 - 06:51:33",
+      "extendClass": null
+    },
+    {
+      "id": "0bedf187e85a0327da3e2b3e31f03122",
+      "name": "17 Sep 2025 - 05:32:23",
+      "extendClass": null
+    },
+    {
+      "id": "e952331599b257466eae5dfb617fab0c",
+      "name": "17 Sep 2025 - 05:29:55",
+      "extendClass": null
+    },
+    {
+      "id": "eb53d427a9ddaf0561257a89e4acf126",
+      "name": "17 Sep 2025 - 05:27:10",
+      "extendClass": null
+    },
+    {
+      "id": "94471a178d6c23072ac8f5379cb93086",
+      "name": "17 Sep 2025 - 05:24:41",
+      "extendClass": null
+    },
+    {
+      "id": "ec42f65410d0e884b4d0b2ca3195d40e",
+      "name": "17 Sep 2025 - 05:20:28",
+      "extendClass": null
+    },
+    {
+      "id": "7f67f52ec8f5a60505aac42a01079b42",
+      "name": "17 Sep 2025 - 05:18:46",
+      "extendClass": null
+    },
+    {
+      "id": "7234f7cedf112f95e6689fe1ae0a7bbe",
+      "name": "17 Sep 2025 - 05:15:51",
+      "extendClass": null
+    },
+    {
+      "id": "444d2eae257b5d09cee4f86b20d89a12",
+      "name": "17 Sep 2025 - 05:10:30",
+      "extendClass": null
+    },
+    {
+      "id": "0595474d1e4736c29cfe137ff607896f",
+      "name": "17 Sep 2025 - 05:05:08",
+      "extendClass": null
+    },
+    {
+      "id": "35c1c4667449a375a11167260b33b25d",
+      "name": "17 Sep 2025 - 05:02:40",
+      "extendClass": null
+    },
+    {
+      "id": "be6d1a8d039c45df15fb2d2d2991e983",
+      "name": "17 Sep 2025 - 05:00:46",
+      "extendClass": null
+    },
+    {
+      "id": "6572414a7674b03087aaf30c9aa9be73",
+      "name": "17 Sep 2025 - 04:58:35",
+      "extendClass": null
+    },
+    {
+      "id": "fc921a686def077275ad00a8641a3e65",
+      "name": "17 Sep 2025 - 04:55:58",
+      "extendClass": null
+    },
+    {
+      "id": "1dbb959cdff4b275dd407563058855a5",
+      "name": "17 Sep 2025 - 04:27:28",
+      "extendClass": null
+    },
+    {
+      "id": "d6b0618ef55e77c0f6e3f23cd0600f6e",
+      "name": "17 Sep 2025 - 04:18:53",
+      "extendClass": null
+    },
+    {
+      "id": "7d6112469fcd0ba1e9748e3b01e99878",
+      "name": "17 Sep 2025 - 04:12:37",
+      "extendClass": null
+    },
+    {
+      "id": "ab2bbf9d7c5d8bc4af4dbf217ab11cb7",
+      "name": "17 Sep 2025 - 04:10:01",
+      "extendClass": null
+    },
+    {
+      "id": "864a1d93ddf9ec5644e1d2a511470da3",
+      "name": "17 Sep 2025 - 04:05:30",
+      "extendClass": null
+    },
+    {
+      "id": "16ae3bb9abda0314c7a7f58695d0edf4",
+      "name": "17 Sep 2025 - 03:42:24",
+      "extendClass": null
+    },
+    {
+      "id": "e903919ab7d967426fbfcef18b30aba8",
+      "name": "17 Sep 2025 - 03:39:40",
+      "extendClass": null
+    },
+    {
+      "id": "afe3219e64666932b0ce2db456f7045f",
+      "name": "17 Sep 2025 - 03:37:43",
+      "extendClass": null
+    },
+    {
+      "id": "00f680e4053a64bc150b3994ecb25cd1",
+      "name": "17 Sep 2025 - 03:35:51",
+      "extendClass": null
+    },
+    {
+      "id": "307c332b05a179f05e1aadfc85a4b72e",
+      "name": "16 Sep 2025 - 10:27:26",
+      "extendClass": null
+    },
+    {
+      "id": "59ace87fdc654a4f569abf37af015508",
+      "name": "16 Sep 2025 - 10:24:25",
+      "extendClass": null
+    },
+    {
+      "id": "ecf18a2fe491dc5b56ca9826f796e720",
+      "name": "16 Sep 2025 - 10:22:24",
+      "extendClass": null
+    }
+  ]
+}

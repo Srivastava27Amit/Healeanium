@@ -1,0 +1,17 @@
+{
+  "Supplier": "23637",
+  "YourReference": "Create Requisition Entry",
+  "MessageToSupplier": "Order item",
+  "Email": "Y",
+  "Price": "100",
+  "ProductCode": "CON-3RDP-CPX",
+  "Project": "ECBP01428",
+  "DeliveryAddress": "",
+  "PO01OriginalJob": "4",
+  "PO19OriginalJob": "128",
+  "PO01AutomationJob": "378",
+  "PO19AutomationJob": "379",
+  "ScheduleId": "9",
+  "Client": "EA",
+  "ChangedProductCode": "APT-FURN-CPX"
+}

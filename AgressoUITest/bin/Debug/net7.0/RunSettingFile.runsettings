@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+	<!-- NUnit adapter -->
+	<NUnit>
+		<NumberOfTestWorkers>6</NumberOfTestWorkers>
+	</NUnit>
+	<!-- General run configuration -->
+	<RunConfiguration>
+		<EnvironmentVariables>
+			<!-- For debugging selectors, it's recommend to set the following environment variable -->
+			<DEBUG>pw:api</DEBUG>
+		</EnvironmentVariables>
+	</RunConfiguration>
+	<!--<DataCollectionRunSettings>
+		<DataCollectors>
+
+			<DataCollector uri="datacollector://microsoft/VideoRecorder/1.0" assemblyQualifiedName="Microsoft.VisualStudio.TestTools.DataCollection.VideoRecorder.VideoRecorderDataCollector, Microsoft.VisualStudio.TestTools.DataCollection.VideoRecorder, Version=15.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" friendlyName="Screen and Voice Recorder">
+				--><!--Video data collector was introduced in Visual Studio 2017 version 15.5 --><!--
+				<Configuration>
+					--><!-- Set "sendRecordedMediaForPassedTestCase" to "false" to add video attachments to failed tests only --><!--
+					<MediaRecorder sendRecordedMediaForPassedTestCase="true"  xmlns="">
+						<ScreenCaptureVideo frameRate="2" quality="1" />
+					</MediaRecorder>
+				</Configuration>
+			</DataCollector>
+
+			--><!-- Configuration for blame data collector --><!--
+			<DataCollector friendlyName="blame" enabled="True">
+			</DataCollector>
+		</DataCollectors>
+	</DataCollectionRunSettings>-->
+</RunSettings>

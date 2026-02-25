@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15.5-alpine
+    container_name: postgres-db
+    restart: always
+    network_mode: host
+    environment:
+      POSTGRES_DB: healenium
+      POSTGRES_USER: healenium_user
+      POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
+    volumes:
+      - ./AgressoUITest/SQL/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  healenium:
+    image: healenium/hlm-backend:3.4.9
+    container_name: healenium
+    restart: on-failure
+    network_mode: host
+    depends_on:
+      - postgres-db
+    environment:
+      SPRING_POSTGRES_DB: healenium
+      SPRING_POSTGRES_SCHEMA: healenium
+      SPRING_POSTGRES_USER: healenium_user
+      SPRING_POSTGRES_PASSWORD: YDk2nmNs4s9aCP6K
+      SPRING_POSTGRES_DB_HOST: localhost         
+      KEY_SELECTOR_URL: "false"
+      COLLECT_METRICS: "true"
+      FIND_ELEMENTS_AUTO_HEALING: "true"
+      HLM_LOG_LEVEL: info
+    volumes:
+      - ./AgressoUITest/TestData/healenium.properties:/opt/healenium/hlm-backend/conf/healenium.properties
+      - ./screenshots/:/screenshots
+      - ./logs/:/logs
+    
+
+  selector-imitator:
+    image: healenium/hlm-selector-imitator:1.6
+    container_name: selector-imitator
+    restart: on-failure
+    network_mode: host
+
+  selenium-hub:
+    image: selenium/hub:4.14
+    container_name: selenium-hub
+    restart: on-failure
+    network_mode: host
+
+  chrome:
+    image: selenium/node-chrome:4.14
+    container_name: node-chrome
+    restart: on-failure
+    network_mode: host
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: localhost              
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+      SE_NODE_MAX_INSTANCES: 5
+      SE_NODE_MAX_SESSIONS: 5
+      SE_NODE_SESSION_TIMEOUT: 300
+      SE_NODE_GRID_URL: http://localhost:4444  
+      SE_NODE_PORT: 5555
+      SE_NO_VNC_PORT: 7900
+      SE_VNC_PORT: 5900
+      SE_VNC_PASSWORD: secret
+      SE_NODE_DETECT_DRIVERS: "true"
+      JAVA_OPTS: -Dwebdriver.chrome.driver=/usr/bin/chromedriver
+
+  firefox:
+    image: selenium/node-firefox:4.14
+    container_name: node-firefox
+    restart: on-failure
+    network_mode: host
+    shm_size: 2gb
+    depends_on:
+      - selenium-hub
+    environment:
+      SE_EVENT_BUS_HOST: localhost
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_NODE_GRID_URL: http://localhost:4444
+      SE_NODE_PORT: 5556          
+      SE_NO_VNC_PORT: 7901         
+      SE_VNC_PORT: 5901     
+      SE_VNC_PASSWORD: secret
+      
+  hlm-proxy:
+    image: healenium/hlm-proxy:2.1.8
+    container_name: hlm-proxy
+    restart: on-failure
+    network_mode: host
+    depends_on:
+      - selenium-hub
+      - healenium
+      - selector-imitator
+    environment:
+      RECOVERY_TRIES: "1"
+      SCORE_CAP: ".6"
+      HEAL_ENABLED: "true"
+      SELENIUM_URL: http://localhost:4444/wd/hub
+      SELENIUM_SERVER_URL: http://localhost:4444/wd/hub
+      HEALENIUM_SERVER_URL: http://localhost:7878
+      HEALENIUM_SERVICE: http://localhost:7878
+      IMITATE_SERVICE: http://localhost:8000
+      HLM_LOG_LEVEL: debug
+      JAVA_OPTS: -Dlogging.level.root=DEBUG
+    volumes:
+      - ./logs/:/logs

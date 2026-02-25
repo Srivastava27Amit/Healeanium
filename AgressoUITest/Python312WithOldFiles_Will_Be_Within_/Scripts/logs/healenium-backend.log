@@ -1,0 +1,38 @@
+2026-02-02 07:27:04.281  INFO 2 - [       main] c.epam.healenium.Application     : Starting Application v3.4.9 using Java 23.0.2 with PID 2 (/healenium-backend.jar started by root in /) 
+2026-02-02 07:27:04.395  INFO 2 - [       main] c.epam.healenium.Application     : No active profile set, falling back to 1 default profile: "default" 
+2026-02-02 07:27:13.575  INFO 2 - [       main] .RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode. 
+2026-02-02 07:27:15.079  INFO 2 - [       main] .RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1446 ms. Found 4 JPA repository interfaces. 
+2026-02-02 07:27:21.048  INFO 2 - [       main] o.s.b.w.e.t.TomcatWebServer      : Tomcat initialized with port 7878 (http) 
+2026-02-02 07:27:21.184  INFO 2 - [       main] o.a.c.core.StandardService       : Starting service [Tomcat] 
+2026-02-02 07:27:21.185  INFO 2 - [       main] o.a.c.core.StandardEngine        : Starting Servlet engine: [Apache Tomcat/10.1.42] 
+2026-02-02 07:27:21.425  INFO 2 - [       main] o.a.c.c.C.[.[localhost].[/]      : Initializing Spring embedded WebApplicationContext 
+2026-02-02 07:27:21.451  INFO 2 - [       main] rvletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 16671 ms 
+2026-02-02 07:27:23.010  INFO 2 - [       main] c.z.hikari.HikariDataSource      : HikariPool-1 - Starting... 
+2026-02-02 07:27:23.860  INFO 2 - [       main] c.z.hikari.HikariDataSource      : HikariPool-1 - Start completed. 
+2026-02-02 07:27:24.396  INFO 2 - [       main] liquibase.database               : Set default schema name to healenium 
+2026-02-02 07:27:26.548  INFO 2 - [       main] liquibase.changelog              : Reading from healenium.databasechangelog 
+2026-02-02 07:27:27.542  INFO 2 - [       main] liquibase.ui                     : Database is up to date, no changesets to execute 
+2026-02-02 07:27:27.550  INFO 2 - [       main] liquibase.changelog              : Reading from healenium.databasechangelog 
+2026-02-02 07:27:27.578  INFO 2 - [       main] liquibase.util                   : UPDATE SUMMARY 
+2026-02-02 07:27:27.579  INFO 2 - [       main] liquibase.util                   : Run:                          0 
+2026-02-02 07:27:27.583  INFO 2 - [       main] liquibase.util                   : Previously run:              11 
+2026-02-02 07:27:27.584  INFO 2 - [       main] liquibase.util                   : Filtered out:                 0 
+2026-02-02 07:27:27.585  INFO 2 - [       main] liquibase.util                   : ------------------------------- 
+2026-02-02 07:27:27.585  INFO 2 - [       main] liquibase.util                   : Total change sets:           11 
+2026-02-02 07:27:27.586  INFO 2 - [       main] liquibase.util                   : Update summary generated 
+2026-02-02 07:27:27.588  INFO 2 - [       main] liquibase.command                : Command execution complete 
+2026-02-02 07:27:29.838  INFO 2 - [       main] o.h.j.internal.util.LogHelper    : HHH000204: Processing PersistenceUnitInfo [name: default] 
+2026-02-02 07:27:30.114  INFO 2 - [       main] org.hibernate.Version            : HHH000412: Hibernate ORM core version 6.6.18.Final 
+2026-02-02 07:27:30.185  INFO 2 - [       main] o.h.c.i.RegionFactoryInitiator   : HHH000026: Second-level cache disabled 
+2026-02-02 07:27:31.231  INFO 2 - [       main] .o.j.p.SpringPersistenceUnitInfo : No LoadTimeWeaver setup: ignoring JPA class transformer 
+2026-02-02 07:27:31.262  WARN 2 - [       main] org.hibernate.orm.deprecation    : HHH90000021: Encountered deprecated setting [hibernate.temp.use_jdbc_metadata_defaults], use [hibernate.boot.allow_jdbc_metadata_access] instead 
+2026-02-02 07:27:31.329  WARN 2 - [       main] org.hibernate.orm.deprecation    : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) 
+2026-02-02 07:27:31.357  INFO 2 - [       main] o.h.orm.connections.pooling      : HHH10001005: Database info:\n 	Database JDBC URL [undefined/unknown]\n 	Database driver: undefined/unknown\n 	Database version: 12.0\n 	Autocommit mode: undefined/unknown\n 	Isolation level: <unknown>\n 	Minimum pool size: undefined/unknown\n 	Maximum pool size: undefined/unknown 
+2026-02-02 07:27:33.655  WARN 2 - [       main] o.h.m.internal.MetadataContext   : HHH015011: Unable to locate static metamodel field : com.epam.healenium.model.domain.Selector_#nodePathWrapper; this may or may not indicate a problem with the static metamodel 
+2026-02-02 07:27:33.665  INFO 2 - [       main] h.e.t.j.p.i.JtaPlatformInitiator : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration) 
+2026-02-02 07:27:33.672  INFO 2 - [       main] ontainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default' 
+2026-02-02 07:27:34.809  INFO 2 - [       main] o.s.d.j.r.q.QueryEnhancerFactory : Hibernate is in classpath; If applicable, HQL parser will be used. 
+2026-02-02 07:27:35.886  INFO 2 - [       main] .a.w.s.WelcomePageHandlerMapping : Adding welcome page template: index 
+2026-02-02 07:27:36.791  INFO 2 - [       main] .s.b.a.e.w.EndpointLinksResolver : Exposing 1 endpoint beneath base path '/actuator' 
+2026-02-02 07:27:36.979  INFO 2 - [       main] o.s.b.w.e.t.TomcatWebServer      : Tomcat started on port 7878 (http) with context path '/' 
+2026-02-02 07:27:37.253  INFO 2 - [       main] c.epam.healenium.Application     : Started Application in 35.713 seconds (process running for 43.286) 

@@ -1,0 +1,37 @@
+podman logs postgres-db
+
+-----------------
+podman stop -a
+podman rm -a 
+
+podman rm -af && podman volume prune -f && podman network prune -f && podman system prune -af
+ 
+python -m podman_compose -f podman-compose.yaml up -d
+
+
+Enter the container:
+podman exec -it hlm-proxy sh
+podman exec -it selenium-hub sh
+
+
+podman exec -it hlm-proxy ps -ef
+--------------------
+DB QUERIES: 
+
+To enter db :
+podman exec -it postgres-db psql -U healenium_user -d healenium
+
+TO LIST SCHEMAS WITHIN DB : # \dn
+
+FOR MAKING SEARCH PATH TO HELENIUM SCHEMA- SET search_path TO healenium;
+SET
+healenium=# \dt
+
+Inspect the healed selectors: 
+SELECT * FROM selector ORDER BY id DESC LIMIT 10;
+Check healing activity: 
+SELECT * FROM healing ORDER BY id DESC LIMIT 10;
+Link healing to test report:
+ SELECT * FROM healenium.report ORDER BY id DESC LIMIT 10;
+Verify healing success/failure:
+SELECT * FROM healenium.healing_result ORDER BY id DESC LIMIT 10;

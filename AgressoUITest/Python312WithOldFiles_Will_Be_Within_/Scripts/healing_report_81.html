@@ -1,0 +1,1203 @@
+<!--
+
+    Healenium-web Copyright (C) 2019 EPAM
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+           http://www.apache.org/licenses/LICENSE-2.0
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+
+-->
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>SHA</title>
+<!--    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">-->
+<!--    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono&display=swap" rel="stylesheet">-->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            border: none;
+            font-family: "Open Sans";
+        }
+
+        .content-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            margin: 0 auto;
+            padding-left: 2%;
+        }
+
+        .content-wrapper-main {
+            background-color: #f8f8f8;
+        }
+
+        .header {
+            width: 100%;
+            height: 60px;
+            background-color: #f8f8f8;
+        }
+
+        .logo-title {
+            margin-left: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+            text-decoration: auto;
+        }
+
+        .report-info {
+            margin: 10px 50px;
+            font-size: 24px;
+            font-weight: 400;
+            color: #000000;
+            display: table-cell;
+            width: 80%;
+            text-decoration: auto;
+            padding: 10px 50px;
+            padding-left: 35px;
+        }
+
+        .table-column {
+            padding-right: 30px;
+            display: table-cell;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .screenshot-column {
+            flex: 2 0 10%;
+        }
+
+        .confirmation-column {
+            flex: 1 0 5%;
+        }
+
+        .elements-table-header {
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f2f2f4;
+            font-weight: 300;
+            margin: 10px 50px;
+            display: table-row;
+            font-size: 14px;
+            color: #777;
+        }
+
+        .elements-table-row.Accepted .row-status {
+            color: #5cb85c;
+        }
+
+        .elements-table-row.Denied .row-status {
+            color: #d9534f;
+        }
+
+        .elements-table-row svg {
+            transform: rotate(90deg);
+        }
+
+        .selector-title-container.content-hidden .row-content {
+            display: none;
+        }
+
+        .elements-table-row.content-hidden svg {
+            transform: none;
+        }
+
+        .row-caption-text {
+            max-width: 90%;
+            overflow: hidden;
+            font-weight: 600;
+            text-overflow: ellipsis;
+        }
+
+        .report-description {
+            margin: 10px 50px;
+            font-weight: 300;
+            color: #777;
+            font-size: 12px;
+        }
+
+
+        .row-content.hidden {
+            display: none;
+        }
+
+        .row-content .element-column {
+            margin: 10px 0 0 30px;
+        }
+
+        .element-field-holder {
+            padding-bottom: 5px;
+            letter-spacing: -0.21px;
+            padding-top: 10px;
+        }
+
+        #myImg {
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        #myImg:hover {
+            opacity: 0.7;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            padding-top: 100px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+        }
+
+        #caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #ccc;
+            padding: 10px 0;
+            height: 150px;
+        }
+
+        .modal-content, #caption {
+            animation-name: zoom;
+            animation-duration: 0.6s;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(0)
+            }
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: 600;
+            transition: 0.5s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .text-transform {
+            text-transform: uppercase;
+        }
+
+        .locator-column {
+            width: 50%;
+            padding-left: 20px;
+        }
+
+        .url-column {
+            width: 35%;
+        }
+
+        .healing-enable-column {
+            width: 15%;
+        }
+
+        .selector-menu-bar {
+            display: table;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 15px;
+            padding-bottom: 10px;
+            height: 30px;
+        }
+
+        .main-container {
+            padding-left: 2%;
+            padding-right: 2%;
+            overflow: auto;
+            font-weight: 400;
+        }
+
+        .selector-title-container {
+            background-color: #fff;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 15px;
+            padding-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .selector-value-table {
+            display: table;
+            margin-bottom: 5px;
+        }
+
+        .selector-value-row {
+            font-weight: 300;
+            margin: 10px 50px;
+            display: table-row;
+            font-size: 14px;
+            height: 50px;
+        }
+
+        .row-content {
+            display: table-row;
+            font-size: 14px;
+        }
+
+        input[type="checkbox"] {
+            width: 40px;
+            height: 20px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: #E67574;
+            outline: none;
+            border-radius: 25px;
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, .4);
+            transition: 0.5s;
+            position: relative;
+        }
+
+        input:checked[type="checkbox"] {
+            background: #6ECBA0;
+        }
+
+        input[type="checkbox"]::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            background: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+            transition: 0.5s;
+        }
+
+        input:checked[type="checkbox"]::before {
+            left: 20px;
+        }
+
+        .report-link-list-cl:hover .row-caption-text.report-link-list-a-cl {
+            color: #fff;
+        }
+
+        .report-link-list-cl:hover {
+            background: #1a74b0;
+        }
+
+        .report-link-list-cl.active {
+            background: #1a74b0;
+        }
+
+        .report-link-list-cl {
+            font-size: 13px;
+            vertical-align: middle;
+            padding-top: 5px;
+            padding-left: 15px;
+            padding-right: 10px;
+            padding-bottom: 5px;
+            overflow-wrap: anywhere;
+            background: #fff;
+            margin-bottom: 10px;
+        }
+
+        .row-caption-text.report-link-list-a-cl {
+            color: #1a74b0;
+            text-decoration: auto;
+            font-weight: 600;
+        }
+
+        .row-caption-text.report-link-list-a-cl:hover {
+            color: #fff;
+        }
+
+        .row-caption-text.report-link-list-a-cl.active {
+            color: #fff;
+        }
+
+        .logo-container {
+            display: table;
+            padding: 10px 15px;
+            background-color: #fff;
+            font-weight: 300;
+            font-size: 14px;
+            color: #777;
+            padding-left: 15%;
+        }
+
+        .tabs-inactive-link {
+            margin: 0 10px;
+            text-decoration: auto;
+            color: #000000;
+        }
+
+        .tabs-active-link {
+            margin: 0 10px;
+            display: inline;
+            border-bottom: 2px solid #1a74b0;
+            color: #1a74b0;
+            text-decoration: auto;
+        }
+
+        @media only screen and (max-width: 700px) {
+            .modal-content {
+                width: 100%;
+            }
+        }
+
+        .tabs-container {
+            margin: 0 8% 0 auto;
+            font-size: 14px;
+        }
+
+        .logo-picture-container {
+            padding-left: 15px
+        }
+
+        .basic-container {
+            display: flex;
+        }
+
+        .report-links-column {
+            width: 15%;
+        }
+
+        .menu-bar-container {
+            margin-right: 20px;
+        }
+
+        .menu-bar {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .main-column {
+            width: 85%;
+        }
+
+        .declaring-class {
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .healing-details {
+            padding-left: 5%;
+            overflow-wrap: anywhere;
+        }
+
+        .img-block {
+            width:100%;
+            max-width:300px;
+        }
+
+    </style>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="content-wrapper">
+        <div class="logo-picture-container">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                    <g fill="none" fill-rule="evenodd" transform="rotate(45 10 10)">
+                        <path fill="#F8F8F8" stroke="#000" stroke-width="2"
+                              d="M0 10a5 5 0 0 1 5-5h10a5 5 0 0 1 0 10H5a5 5 0 0 1-5-5z"></path>
+                        <path fill="#F8F8F8" stroke="#000" stroke-width="2"
+                              d="M10 0a5 5 0 0 1 5 5v10a5 5 0 0 1-10 0V5a5 5 0 0 1 5-5z"></path>
+                        <rect width="4" height="6" x="8" y="7" fill="#000" rx="2"></rect>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <a class="logo-title" href="/healenium/report/">Self-Healing Automation</a>
+        <div class="tabs-container" >
+            <a class="tabs-active-link" href="/healenium/report/">Reports</a>
+            <a class="tabs-inactive-link" href="/healenium/selectors/">Selectors</a>
+        </div>
+    </div>
+</header>
+<main class="content-wrapper-main" style="display: block">
+    <div class="main-container">
+        <div class="logo-container">
+            <p class="report-info" data-report-name>Healing Report 23 Sep 2025 - 08:53:49</p>
+            <p class="report-description table-column healing-enable-column">Please,
+                provide
+                feedback on healing success to make algorithm stronger</p>
+        </div>
+        <div class="basic-container">
+            <div class="report-links-column">
+                <div class="selector-menu-bar">
+                    <div class="elements-table-header">
+                        <p class="table-column text-transform">Reports</p>
+                    </div>
+                </div>
+                <div class="menu-bar-container">
+                    <div class="menu-bar">
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="80e32b11609d1415d130b8e3e6c54460">24 Sep 2025 - 03:29:58</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="dd5f6a012f86dd216257e69a3b7369b8">24 Sep 2025 - 03:28:33</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="55e72ba1bfb7a11cc7a8b630c8dbd61c">23 Sep 2025 - 10:46:32</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="65fd15d7e3e12cadd6077526e586da3a">23 Sep 2025 - 10:45:22</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="4baa428d50e321cc5b69d0e7fa37193f">23 Sep 2025 - 10:43:10</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="86ae2635fa962c0e64ad9eb247ffd0de">23 Sep 2025 - 10:39:31</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="505bd29ebdb55d0334c58c881d16cba9">23 Sep 2025 - 10:36:13</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="aea1b33b34f01a4614d89a7e6f1f0efb">23 Sep 2025 - 10:34:33</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="895aa12ad82d1134afedd2cfc1ada42a">23 Sep 2025 - 10:20:16</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="c01d75c5df779c2fa2ceac3dd8cd2a10">23 Sep 2025 - 10:18:35</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="8eca01d57835352149205569f530e1f5">23 Sep 2025 - 10:12:38</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="9b381a2b40c9fda7895d3732c662fbb7">23 Sep 2025 - 10:11:22</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl active">
+                                <a class="row-caption-text report-link-list-a-cl active"
+                                   href="db86a360eb914ff8726ce714ec4682ea">23 Sep 2025 - 08:53:49</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="4aa786eb1e3d9f9cac36915b73274144">23 Sep 2025 - 08:52:39</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="1834d166a8da8a7b694de89d2cc8ef20">23 Sep 2025 - 08:46:11</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="edd73120ef9df4f9a87804c81cdda29b">23 Sep 2025 - 08:44:53</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="ffc2752a5861ae22a86a8ebcb1cea0c7">23 Sep 2025 - 08:43:15</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="96652ab8d095a99d2fa8feb05ac76f76">23 Sep 2025 - 08:42:04</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="f4e88304eb7ded3b5d985e06437ed819">23 Sep 2025 - 08:39:55</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="0f4b27b686ba8755b5cc8b5efcc70784">23 Sep 2025 - 08:38:42</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="f0b3108d931043c30449423f8ec416b3">23 Sep 2025 - 07:37:30</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="7deb66550ce40f2b1ff75bdaa35a2531">23 Sep 2025 - 07:36:14</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="8379c939-7b8c-4351-905c-d544333d2299">23 Sep 2025 - 05:51:13</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="e25e098c-84b1-4e99-a316-90d2bf789294">23 Sep 2025 - 05:51:13</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="d441d9e2-d84f-4749-98e7-7157b30ffff5">23 Sep 2025 - 05:51:13</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="b93e73c22d2f10b6648c09e922f08f49">23 Sep 2025 - 05:31:31</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="00a800d7686532b36834c9108e4fd9ad">23 Sep 2025 - 05:30:00</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="b24c8e395a4e55b3cf0a3b95e87a8c4b">23 Sep 2025 - 05:08:48</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="f8edb2be24c016cd52ce44d45a42e63b">23 Sep 2025 - 05:07:28</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="efa42a90f93455934fcb0ca2eaf193dc">23 Sep 2025 - 05:05:55</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="02468dd521789d49e1802100f1b55763">23 Sep 2025 - 05:04:29</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="95a91cd0229d94d2e6add923cbc3b0c8">23 Sep 2025 - 04:38:20</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="2f0eb740f24a4926cd2d64f653dbb705">23 Sep 2025 - 04:36:44</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="d4bed3bd4947beccf0a9a90b9afafbd7">18 Sep 2025 - 10:08:04</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="656ae2361ffeb6c1457544ad801655ba">18 Sep 2025 - 10:06:40</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="b7273b831a584b7a97b4d7e81a2b15e6">18 Sep 2025 - 09:50:10</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="4e5fd8195bf844cfcf39c22b49db88e6">18 Sep 2025 - 09:48:10</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="a18e58789e8c4b2ed9a0b0d3085569dd">18 Sep 2025 - 09:39:02</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="8fa6626bd8288c0a2f585b2f3a748b95">18 Sep 2025 - 09:38:47</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="0c66cb736820a92f3f6afd540fcc8aee">18 Sep 2025 - 09:26:50</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="14791162c184648e27d5ca2558a179ee">18 Sep 2025 - 09:26:36</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="7950bb1ac78922527ef9a2ee1fb5e50b">18 Sep 2025 - 07:58:35</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="a2c74f2fc38fba65c30d706d3bcb6382">18 Sep 2025 - 07:58:30</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="27f23d529d05c111434da60bcbebc16b">18 Sep 2025 - 07:46:31</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="db04241f11e594f8d0ee9e328bd35f20">18 Sep 2025 - 07:46:15</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="a21ae3eb354957c8d867017bf5680bea">18 Sep 2025 - 06:52:27</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="4b69f393a8fcc5be477202ab52dc80c5">18 Sep 2025 - 06:52:21</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="c93f6a57e7d3584fd8c01f78723bf2e7">18 Sep 2025 - 06:47:08</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="0e539b321712a547005a27bebb7c5db4">18 Sep 2025 - 06:47:01</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="a4c3d4aff35cb40458fbcd9c864c623a">18 Sep 2025 - 06:45:06</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="b9ccea880179aed9ece46ddaac000e7f">18 Sep 2025 - 06:44:56</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="f9b145836a7ab1b1d6730e3a0dac7bb5">18 Sep 2025 - 06:43:01</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="5b79aa6e7003e067560f093b8a61731d">18 Sep 2025 - 06:42:47</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="761547b905a73c1690c32e4c47bd709b">18 Sep 2025 - 06:31:48</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="76bb23fb1b5e92b6055ba3ee22ada8b5">18 Sep 2025 - 06:31:29</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="58656f35bca449925ead473fc9c420a5">18 Sep 2025 - 04:41:26</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="d9244d88a6236f7c3285354b59fdb17a">18 Sep 2025 - 04:02:27</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="e0791e470da6ab71db2e75b04156c0e1">18 Sep 2025 - 04:00:15</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="6ff9cf71b42f641c31aa4ef77981af6c">18 Sep 2025 - 03:58:12</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="8fb0fc83648d37e10da123a88f8df250">17 Sep 2025 - 12:52:21</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="1d496fa1aedf1a611a04de0fcd4e810b">17 Sep 2025 - 12:45:54</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="cd21ac1d421ea7e05794295f6f7f2aab">17 Sep 2025 - 12:42:20</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="76596907f85c69aee828847347e2955b">17 Sep 2025 - 12:08:42</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="b3b1d3a44ba5155ac348a8aee67c2c4e">17 Sep 2025 - 12:07:19</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="ea831acf94386b7aba61024e4e4a698c">17 Sep 2025 - 07:06:40</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="d5648b65b4decaf09c71411d8a80f75d">17 Sep 2025 - 07:04:55</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="74604bc7cf55565aa104e6e826c38de8">17 Sep 2025 - 06:53:01</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="5f16810596e1d7cd4aab9e91502f4f90">17 Sep 2025 - 06:51:33</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="0bedf187e85a0327da3e2b3e31f03122">17 Sep 2025 - 05:32:23</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="e952331599b257466eae5dfb617fab0c">17 Sep 2025 - 05:29:55</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="eb53d427a9ddaf0561257a89e4acf126">17 Sep 2025 - 05:27:10</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="94471a178d6c23072ac8f5379cb93086">17 Sep 2025 - 05:24:41</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="ec42f65410d0e884b4d0b2ca3195d40e">17 Sep 2025 - 05:20:28</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="7f67f52ec8f5a60505aac42a01079b42">17 Sep 2025 - 05:18:46</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="7234f7cedf112f95e6689fe1ae0a7bbe">17 Sep 2025 - 05:15:51</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="444d2eae257b5d09cee4f86b20d89a12">17 Sep 2025 - 05:10:30</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="0595474d1e4736c29cfe137ff607896f">17 Sep 2025 - 05:05:08</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="35c1c4667449a375a11167260b33b25d">17 Sep 2025 - 05:02:40</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="be6d1a8d039c45df15fb2d2d2991e983">17 Sep 2025 - 05:00:46</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="6572414a7674b03087aaf30c9aa9be73">17 Sep 2025 - 04:58:35</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="fc921a686def077275ad00a8641a3e65">17 Sep 2025 - 04:55:58</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="1dbb959cdff4b275dd407563058855a5">17 Sep 2025 - 04:27:28</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="d6b0618ef55e77c0f6e3f23cd0600f6e">17 Sep 2025 - 04:18:53</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="7d6112469fcd0ba1e9748e3b01e99878">17 Sep 2025 - 04:12:37</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="ab2bbf9d7c5d8bc4af4dbf217ab11cb7">17 Sep 2025 - 04:10:01</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="864a1d93ddf9ec5644e1d2a511470da3">17 Sep 2025 - 04:05:30</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="16ae3bb9abda0314c7a7f58695d0edf4">17 Sep 2025 - 03:42:24</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="e903919ab7d967426fbfcef18b30aba8">17 Sep 2025 - 03:39:40</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="afe3219e64666932b0ce2db456f7045f">17 Sep 2025 - 03:37:43</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="00f680e4053a64bc150b3994ecb25cd1">17 Sep 2025 - 03:35:51</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="307c332b05a179f05e1aadfc85a4b72e">16 Sep 2025 - 10:27:26</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="59ace87fdc654a4f569abf37af015508">16 Sep 2025 - 10:24:25</a>
+                            </div>
+                        </div>
+                        <div report-link-list>
+                            <div class="report-link-list-cl">
+                                <a class="row-caption-text report-link-list-a-cl"
+                                   href="ecf18a2fe491dc5b56ca9826f796e720">16 Sep 2025 - 10:22:24</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-column">
+                <div class="selector-menu-bar">
+                    <div class="elements-table-header">
+                        <p class="table-column text-transform locator-column">Element</p>
+                        <p class="table-column text-transform url-column">Screenshot</p>
+                        <p class="table-column text-transform healing-enable-column">Success Healing</p>
+                    </div>
+                </div>
+                <div data-elements-table>
+                    <div class="selector-title-container selector-value-table content-hidden">
+                        <div class="selector-value-row" data-row-index="0">
+                            <div class="table-column locator-column">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 8 13">
+                                    <path fill="none" fill-rule="evenodd" stroke="#000" stroke-width="2"
+                                          d="M1 11.5l5-5-5-5"/>
+                                </svg>
+                                <span class="row-caption-text declaring-class">iframe</span>
+                            </div>
+                        </div>
+
+                        <div class="row-content">
+                            <div class="table-column locator-column healing-details">
+                                <div class="element-field-holder">Failed Locator: By.tagName(iframe)</div>
+                                <div class="element-field-holder">Healed Locator: By.cssSelector(div#ext-gen4592)</div>
+                                <div class="element-field-holder">Score: 0.616</div>
+
+                            </div>
+                            <div class="table-column url-column">
+                                <div class="screenshot-column">
+                                    <img id="myImg" class="img-block" src="/screenshots/db86a360eb914ff8726ce714ec4682ea/screenshot_23-Sep-2025-08-53-59.428.png"
+                                         onclick="zoomImage(this);">
+                                    <div id="myModal" class="modal">
+                                        <span class="close">&times;</span>
+                                        <img class="modal-content" id="img01">
+                                        <div id="caption"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="confirmation-column table-column healing-enable-column">
+                                <div>
+                                    <input type="checkbox" onclick="successHealing(this);"
+                                           healingResultId="301"
+                                           successHealing="true"
+                                           data-row-index="0" checked="checked">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="selector-title-container selector-value-table content-hidden">
+                        <div class="selector-value-row" data-row-index="1">
+                            <div class="table-column locator-column">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="8" height="10" viewBox="0 0 8 13">
+                                    <path fill="none" fill-rule="evenodd" stroke="#000" stroke-width="2"
+                                          d="M1 11.5l5-5-5-5"/>
+                                </svg>
+                                <span class="row-caption-text declaring-class">table[class*=&#39;slcBody&#39;] tr</span>
+                            </div>
+                        </div>
+
+                        <div class="row-content">
+                            <div class="table-column locator-column healing-details">
+                                <div class="element-field-holder">Failed Locator: By.cssSelector(table[class*=&#39;slcBody&#39;] tr)</div>
+                                <div class="element-field-holder">Healed Locator: By.cssSelector(html &gt; body &gt; form &gt; table &gt; tbody &gt; tr &gt; td &gt; div:nth-child(3) &gt; table &gt; tbody &gt; tr &gt; td &gt; div:nth-child(3) &gt; div:nth-child(2) &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div &gt; div:nth-child(1) &gt; div &gt; div:nth-child(2) &gt; div:nth-child(2) &gt; table &gt; tbody &gt; tr:nth-child(1) &gt; td &gt; table &gt; tbody &gt; tr:nth-child(2))</div>
+                                <div class="element-field-holder">Score: 0.638</div>
+
+                            </div>
+                            <div class="table-column url-column">
+                                <div class="screenshot-column">
+                                    <img id="myImg" class="img-block" src="/screenshots/db86a360eb914ff8726ce714ec4682ea/screenshot_23-Sep-2025-08-54-10.477.png"
+                                         onclick="zoomImage(this);">
+                                    <div id="myModal" class="modal">
+                                        <span class="close">&times;</span>
+                                        <img class="modal-content" id="img01">
+                                        <div id="caption"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="confirmation-column table-column healing-enable-column">
+                                <div>
+                                    <input type="checkbox" onclick="successHealing(this);"
+                                           healingResultId="302"
+                                           successHealing="true"
+                                           data-row-index="1" checked="checked">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer" style="height: 10px;"/>
+</main>
+</body>
+<script>
+
+    function toggleElementContent(targetElement) {
+        const elementWithIndex = targetElement.hasAttribute('data-row-index') ? targetElement : targetElement.parentNode.parentNode;
+        const rowIndex = elementWithIndex.getAttribute('data-row-index');
+        if (rowIndex) {
+            elementWithIndex.parentNode.classList.toggle('content-hidden');
+        }
+    }
+
+    function rowClickHandler(event) {
+        console.log("rowClickHandler");
+        const targetElement = event.target;
+        console.log("targetElement");
+        toggleElementContent(targetElement);
+    }
+
+    function successHealing(targetElement) {
+        var dto = {
+            "successHealing": targetElement.checked,
+            "healingResultId": targetElement.getAttribute("healingResultId")
+        }
+        targetElement.setAttribute("successHealing", targetElement.checked);
+
+        $.ajax({
+            type: "POST",
+            contentType: "application/json",
+            url: "/healenium/healing/success",
+            data: JSON.stringify(dto),
+            dataType: 'json',
+            cache: false,
+            timeout: 600000,
+            success: function (html) {
+                console.log("success")
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                if (200 != jqXHR.status) {
+                    console.log(jqXHR.status + ' ' + jqXHR.responseText)
+                    alert("Couldn't execute accordance");
+                }
+            }
+        });
+    }
+
+    function zoomImage(event) {
+        const targetElement = event;
+        var modal = document.getElementById("myModal");
+        var img = targetElement;
+        var modalImg = document.getElementById("img01");
+        var captionText = document.getElementById("caption");
+
+        // When the user clicks on image open the modal
+        modal.style.display = "block";
+        modalImg.src = img.src;
+        captionText.innerHTML = img.alt;
+
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+    }
+
+    function renderElements() {
+        console.log("renderElements")
+        const elementsTable = document.querySelector('[data-elements-table]');
+        console.log("elementsTable: " + elementsTable)
+        elementsTable.addEventListener('click', rowClickHandler);
+    }
+
+    renderElements();
+
+
+</script>
+</html>
